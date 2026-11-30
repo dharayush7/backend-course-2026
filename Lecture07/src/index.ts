@@ -117,21 +117,24 @@
 
 // console.log(num);
 
-// type User = {
-//   name: string;
-//   age: number;
-//   address: string;
-// };
+type User = {
+  name: string;
+  age: number;
+  address: string;
+};
 
 // type userKeys = keyof User;
 // const keys: userKeys = "age";
 
-// interface AdminUser extends User {
-//   role: string;
-//   roleId: string;
-// }
+interface AdminUser extends User {
+  role: string;
+  roleId: string;
+}
 
-// type AdminUser = User & {};
+type AdminUser2 = User & {
+  role: string;
+  roleId: string;
+};
 
 // type Nullable = null | undefined;
 
@@ -168,11 +171,11 @@
 
 //  JSON
 
-type User = {
-  name: string;
-  age: number;
-  address: string;
-};
+// type User = {
+//   name: string;
+//   age: number;
+//   address: string;
+// };
 
 // const user: User = {
 //   address: "ghjk",
@@ -209,7 +212,7 @@ type Contact2 = Omit<Contact, "isOnline" | "messages">;
 
 // Pick -> take keys from object type
 
-// type Message2 = Pick<Message, "sender" | "status">;
+type Message2 = Pick<Message, "sender" | "status">;
 
 // console.log(1);
 
