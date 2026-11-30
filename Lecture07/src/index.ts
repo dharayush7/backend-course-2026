@@ -113,6 +113,108 @@
 //   totalNumberOfData: 200,
 // };
 
-let num: any = 45678;
+// let num: any = 45678;
 
-console.log(num);
+// console.log(num);
+
+// type User = {
+//   name: string;
+//   age: number;
+//   address: string;
+// };
+
+// type userKeys = keyof User;
+// const keys: userKeys = "age";
+
+// interface AdminUser extends User {
+//   role: string;
+//   roleId: string;
+// }
+
+// type AdminUser = User & {};
+
+// type Nullable = null | undefined;
+
+// const adminuser: AdminUser = {};
+
+// const user: User = {
+//   address: "ghjk",
+//   age: 34,
+//   name: "rt[",
+// };
+
+//
+
+// typeof ??
+
+// ---------Key vs Type----------
+
+// const ROLE = {
+//   ADMIN: "admin",
+//   CUSTOMER: "customer",
+// };
+
+// type role = {
+//   ADMIN: string;
+//   CUSTOMER: string;
+// };
+
+// // ADMIN | CUSTOMER
+
+// type Role = (typeof ROLE)[keyof typeof ROLE];
+// // "admin" | "customer"
+
+// const role: Role = ROLE.ADMIN;
+
+//  JSON
+
+type User = {
+  name: string;
+  age: number;
+  address: string;
+};
+
+// const user: User = {
+//   address: "ghjk",
+//   age: 34,
+//   name: "rt[",
+// };
+
+// const b = '{"address":"ghjk","age":34,"name":"rt["}';
+
+// const a: User = JSON.parse(b) satisfies User;
+
+type Message = {
+  id: string;
+  text: string;
+  timestamp: string;
+  sender: "me" | "contact";
+  status: "sent" | "delivered" | "read";
+};
+
+type Contact = {
+  id: string;
+  name: string;
+  avatar: string;
+  lastMessage: string;
+  timestamp: string;
+  unreadCount: number;
+  isOnline: boolean;
+  messages: Message[];
+};
+
+// Omit -> Remove keys in object type
+
+type Contact2 = Omit<Contact, "isOnline" | "messages">;
+
+// Pick -> take keys from object type
+
+// type Message2 = Pick<Message, "sender" | "status">;
+
+// console.log(1);
+
+// setTimeout(() => {
+//   console.log("hello");
+// }, 2000);
+
+// console.log(2);
