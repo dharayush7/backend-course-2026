@@ -1,0 +1,28 @@
+{
+  "name": "Lecture12",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
