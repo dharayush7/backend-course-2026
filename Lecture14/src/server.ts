@@ -2,6 +2,7 @@ import express from "express";
 
 const app = express();
 
+// Datatype
 interface Task {
   id: number;
   message: string;
@@ -10,7 +11,7 @@ interface Task {
 
 const tasks: Task[] = [];
 
-// Middleware - Data json parse karna
+// 3. Middleware - Data json parse karna
 app.use(express.json());
 
 app.get("/health", (req, res) => {
@@ -19,11 +20,12 @@ app.get("/health", (req, res) => {
   });
 });
 
-// All task get
+// 1. All task get
 app.get("/task", (req, res) => {
   res.json({ tasks: tasks });
 });
 
+// Search in task
 app.get("/task/:id", (req, res) => {
   const taskId = Number(req.params.id);
 
@@ -41,6 +43,7 @@ app.get("/task/:id", (req, res) => {
     return;
   }
 
+  //   Find in the data
   const task = tasks.find((val) => val.id === taskId);
 
   if (!task) {
@@ -54,10 +57,11 @@ app.get("/task/:id", (req, res) => {
   res.json({ task });
 });
 
-// Post route - task create
+// 2. Post route - task create
 app.post("/task", (req, res) => {
   const message = req.body?.message as string | null | undefined;
 
+  //    Check
   if (!message) {
     res.status(404).json({
       message: "message is undefined",
@@ -65,6 +69,7 @@ app.post("/task", (req, res) => {
     return;
   }
 
+  //   4. Data store
   tasks.push({
     message,
     id: tasks.length + 1,
